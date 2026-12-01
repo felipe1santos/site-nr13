@@ -11,14 +11,14 @@
       var aberto = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
       toggle.textContent = aberto ? '✕' : '☰';
-      document.body.style.overflow = aberto ? 'hidden' : '';
+      document.documentElement.style.overflow = aberto ? 'hidden' : '';
     });
     nav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A' && nav.classList.contains('open')) {
         nav.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.textContent = '☰';
-        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
       }
     });
   }

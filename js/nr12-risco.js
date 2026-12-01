@@ -149,6 +149,10 @@
     LO: document.getElementById('fLOtxt'), FE: document.getElementById('fFEtxt'),
     DPH: document.getElementById('fDPHtxt'), NP: document.getElementById('fNPtxt')
   };
+  var mob = {
+    S: document.getElementById('fmS'), F: document.getElementById('fmF'),
+    P: document.getElementById('fmP'), C: document.getElementById('fmC')
+  };
   var fHRN = document.getElementById('fHRN');
   var fFaixa = document.getElementById('fFaixa');
 
@@ -166,6 +170,10 @@
       var pref = el.getAttribute('data-caminho');
       if (chave.indexOf(pref) === 0) el.classList.add('on');
       else el.classList.remove('on');
+    }
+    if (mob.S) {
+      mob.S.textContent = 'S' + S; mob.F.textContent = 'F' + F; mob.P.textContent = 'P' + P;
+      mob.C.textContent = CATEGORIA[chave] || '1';
     }
     if (selo) {
       var idx = (S - 1) * 4 + (F - 1) * 2 + (P - 1);

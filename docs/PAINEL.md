@@ -30,14 +30,14 @@ _Atualizado em 27/11/2026._
 
 ## Estado atual
 
-- **27/11/2026 (robô de atendimento com IA):** landing `robo-de-atendimento-whatsapp-com-ia.html` criada (local, **falta deploy**):
+- **27/11/2026 (robô de atendimento com IA):** landing `robo-de-atendimento-whatsapp-com-ia.html` **NO AR** (commits `57b22ef`, `0455ee1`, `fedeb30` + Redeploy; indexação solicitada e sitemap 142 reenviado em 27/11):
   banner no topo, 3 vídeos reais (placas e telefone do cliente borrados), fluxo do atendimento desenhado como no CRM sem dados da loja,
   FAQ, visual igual ao Sistema NR12 (navy + laranja, `css/robo-ia.css`). Nenhuma outra página alterada. Sitemap 142.
   Banner: Unsplash HoMZWoPRv9c (empresário à noite no celular; o robô Pexels foi recusado como "infantil"). O pin pedido era prévia do **Adobe Stock 930040760** (sem licença); para usar,
   licenciar no Adobe Stock e trocar `img/robo-ia/banner-atendimento-*.webp`.
   **27/11 (2ª rodada):** vantagens em destaque, seção de follow-up (lembrete do agendamento + sequência com vídeo para quem demonstrou interesse), funil fictício (9 etapas do CRM), agenda fictícia (duração do serviço + 3 carros por vez + conversa oferecendo horários), tags coloridas.
   ⚠️ **NÃO PUBLICAR ainda com `img/robo-ia/ilustracao-oficina-PROVISORIA.webp`** (marca d'água de "Para quem serve"): veio do Pinterest, com direito autoral, só para o Felipe ver como fica. Trocar por ilustração licenciada ou própria antes do deploy.
-  **27/11 (3ª rodada, local):** tag SEO no hero, grifo "atendente treinado", mídias (vídeo/fotos/texto) nos follow-ups, CTA com ilustração na bola branca + globo girando (canvas, `js/robo-ia.js`, sem three.js), blocos vermelho/verde em "Por que automatizar", tags com fundo escuro, dúvidas em sanfona.
+  **27/11 (3ª rodada, no ar em `fedeb30`):** hero trocado pela imagem do atendente com notificações (enviada pelo Felipe); tag SEO no hero, grifo "atendente treinado", mídias (vídeo/fotos/texto) nos follow-ups, CTA com ilustração na bola branca + globo girando (canvas, `js/robo-ia.js`, sem three.js), blocos vermelho/verde em "Por que automatizar", tags com fundo escuro, dúvidas em sanfona.
   **Formulário do WhatsApp:** `js/wa-form.js` ganhou etapa 2 opcional (`window.AXIAL_WA_BRIEFING`): nesta página pergunta empresa, site, segmento, atendentes, volume, necessidade, motivo, prazo e sistema; respostas vão ao CRM e viram o texto da conversa. Outras páginas seguem com a "dúvida" livre.
   **GSC 27/11:** 138 indexadas; pedidos aceitos para `blog/caldeira-sem-prontuario-o-que-fazer.html` e `blog/medicao-de-espessura-por-ultrassom.html`.
 
@@ -119,6 +119,14 @@ _Atualizado em 27/11/2026._
 
 ## Linha do tempo
 
+- **01/12/2026** — `sistema-nr12.html` revisada para celular (bloco "Revisão 01/12" no fim de `css/nr12.css`):
+  cabeçalho cabe em 320px (Entrar vai pro menu abaixo de 360px), botão de menu e alvos de toque com 44px, select da
+  calculadora em 16px (sem zoom no iPhone), grafo de riscos trocado no celular por 4 etapas S → F → P → Categoria
+  (`.arv-mob`, preenchido por `js/nr12-risco.js`), botões de largura inteira até 480px, hover dos cards só com mouse,
+  card de preço sem proporção fixa fora do desktop; calculadora não estoura mais em 320/768px (select esticava a
+  coluna). Bug do menu corrigido em `js/site.js`: com a página rolada o menu abria fora da tela (travava `body`, agora
+  trava `html`) — link `site.js?v=20261201a` trocado nas 143 páginas. Testado no Chrome em 320/360/414/768/1024px
+  sem rolagem lateral.
 - **25/11/2026** — `sistema-nr12.html` refeita: hero com tela real do sistema + capa do laudo, botão **Entrar**
   (→ nr12.nr1sistema.com.br) no topo e no hero, 8 etapas em grade compacta, telas reais (apreciação, plano de ação,
   laudos, visualizador) no lugar dos SVG, seção "9 documentos gerados" + 8 folhas do laudo LAR-2027-0042 com lightbox,

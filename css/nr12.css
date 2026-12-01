@@ -646,7 +646,7 @@
   display: block; border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
   background: var(--white); box-shadow: var(--shadow); transition: box-shadow .2s ease, transform .2s ease;
 }
-.n12-folhas a:hover { box-shadow: var(--shadow-hi); transform: translateY(-2px); }
+@media (hover: hover) { .n12-folhas a:hover { box-shadow: var(--shadow-hi); transform: translateY(-2px); } }
 .n12-folhas a:focus-visible { outline: 3px solid var(--orange-500); outline-offset: 3px; }
 .n12-folhas img { display: block; width: 100%; height: auto; }
 .n12-folhas span { display: block; margin-top: .55rem; font-size: .84rem; font-weight: 600; color: var(--navy-800); }
@@ -1090,14 +1090,17 @@
 .dc-sec::before { top: -9%; right: -12%; transform: rotate(14deg); }
 .dc-sec::after { bottom: -10%; left: -14%; transform: rotate(-10deg); }
 .n12-docs li { transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
-.n12-docs li:hover {
-  background: #0C4F9B; border-color: #0C4F9B; transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(12, 79, 155, .25);
+/* só com mouse: no toque o hover "gruda" e o card fica azul depois do toque */
+@media (hover: hover) {
+  .n12-docs li:hover {
+    background: #0C4F9B; border-color: #0C4F9B; transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(12, 79, 155, .25);
+  }
+  .n12-docs li:hover h3 { color: var(--white); }
+  .n12-docs li:hover p { color: #d6e4f5; }
+  .n12-docs li:hover .tg-info { background: var(--orange-500); color: var(--white); }
+  .n12-docs li:hover .tg-rev { background: rgba(255, 255, 255, .16); color: var(--white); }
 }
-.n12-docs li:hover h3 { color: var(--white); }
-.n12-docs li:hover p { color: #d6e4f5; }
-.n12-docs li:hover .tg-info { background: var(--orange-500); color: var(--white); }
-.n12-docs li:hover .tg-rev { background: rgba(255, 255, 255, .16); color: var(--white); }
 .n12-docs h3, .n12-docs p, .n12-docs .tg { transition: color .25s ease, background .25s ease; }
 
 /* folhas: grade de 3 colunas */
@@ -1187,8 +1190,11 @@
   transition: background .18s ease, color .18s ease;
 }
 .pc-card .n12-plano-lista li::before { left: .8rem; top: .9em; }
-.pc-card .n12-plano-lista li:hover { background: #E3F2F6; color: var(--sys-teal-600); }
-.oferta-sec .pc-card .n12-plano-lista li:hover strong { color: var(--sys-teal-600); }
+@media (hover: hover) {
+  .pc-card .n12-plano-lista li:hover { background: #E3F2F6; color: var(--sys-teal-600); }
+  .oferta-sec .pc-card .n12-plano-lista li:hover strong { color: var(--sys-teal-600); }
+}
+@media (hover: none) { .pc-card .n12-plano-lista li { cursor: default; } }
 .pc-card .n12-valor { font-size: clamp(3rem, 2.4rem + 2vw, 3.9rem); }
 .pc-card .n12-valor span { font-size: 1.35rem; }
 .pc-card .n12-valor small { font-size: 1.15rem; }
@@ -1316,3 +1322,117 @@
   .vs3 li { padding: .55rem .8rem .55rem 2.3rem; font-size: .86rem; }
   .vs3 li::before { left: .7rem; top: .6rem; }
 }
+
+/* ==========================================================================
+   Revisão 01/12/2026 — celular de ponta a ponta
+   Cabeçalho sem estouro, alvos de toque de 44px, select sem zoom no iOS,
+   grafo de riscos legível, botões de largura inteira e preço sem sobra.
+   ========================================================================== */
+
+/* ---------- 35. Caminho do grafo no celular (o SVG só aparece de 721px pra cima) ---------- */
+.arv-mob { display: none; }
+@media (max-width: 720px) {
+  .calc-top .calc-arvore { display: none; }
+  .arv-mob {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem;
+    list-style: none; margin: 0; padding: 0; counter-reset: none;
+  }
+  .arv-mob li {
+    position: relative; min-width: 0; text-align: center;
+    background: rgba(242, 101, 34, .12); border: 1px solid var(--orange-500);
+    border-radius: var(--r); padding: .55rem .3rem .5rem;
+  }
+  /* seta entre as etapas, no vão de .45rem */
+  .arv-mob li:not(:last-child)::after {
+    content: ""; position: absolute; right: -.4rem; top: 50%; z-index: 1;
+    width: .35rem; height: .35rem; transform: translateY(-50%) rotate(45deg);
+    border-top: 2px solid var(--orange-500); border-right: 2px solid var(--orange-500);
+  }
+  .arv-mob span {
+    display: block; font-family: var(--f-mono); font-size: .6rem; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--steel-300);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: .15rem;
+  }
+  .arv-mob b {
+    display: block; font-family: var(--f-display); font-size: 1.35rem; font-weight: 800;
+    color: var(--white); line-height: 1.05;
+  }
+  .arv-mob .arv-mob-cat { background: rgba(14, 111, 133, .45); border-color: #4fc3d9; }
+  .arv-mob .arv-mob-cat span { color: #7fdcee; }
+}
+
+/* ---------- 36. Cabeçalho: marca + Entrar + menu cabem em 320px ---------- */
+@media (max-width: 820px) {
+  .nav-toggle {
+    display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 .7rem;
+  }
+  .n12-login-mob { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .header-bar { gap: .6rem; }
+  .brand { gap: .55rem; min-width: 0; }
+  .brand img { width: 36px; height: 36px; }
+  .site-header .brand-name { font-size: 1.02rem; }
+  .n12-login-mob { margin-right: 0; padding-inline: .8rem; }
+}
+/* telas muito estreitas: o Entrar sai do cabeçalho e aparece dentro do menu */
+@media (max-width: 359px) {
+  .n12-login-mob { display: none; }
+  .nav .n12-btn-login {
+    display: inline-flex; color: var(--white); border-color: rgba(255, 255, 255, .45);
+  }
+}
+
+/* ---------- 37. Botões de largura inteira no celular (polegar alcança fácil) ---------- */
+@media (max-width: 480px) {
+  main .btn-row { flex-direction: column; align-items: stretch; }
+  main .btn-row > .btn { width: 100%; }
+  .n12-hero-login a { display: inline-block; padding-block: .35rem; }
+}
+
+/* ---------- 38. Calculadora no toque ---------- */
+@media (max-width: 720px) {
+  /* abaixo de 16px o Safari do iPhone dá zoom na página ao tocar no campo */
+  .calc select { font-size: 16px; min-height: 48px; }
+  .calc-opt span { padding: .75rem .85rem; }
+  .calc-top .hrn-node span { font-size: .62rem; }
+  .calc-top .hrn-node i { font-size: .72rem; }
+}
+
+/* ---------- 39. Carrossel de falhas e termos: alvos de toque ---------- */
+@media (max-width: 720px) {
+  .fz-dots { gap: 0; }
+  .fz-dots button { width: 40px; height: 44px; }
+  .tg3-head .fz-btn { width: 44px; height: 44px; }
+  .tg3-lista a { padding: .5rem 0; }
+  .tg3-lista { column-gap: 1.3rem; }
+}
+
+/* ---------- 40. Preço: sem proporção fixa fora do desktop ---------- */
+@media (max-width: 1024px) {
+  .pc-card { aspect-ratio: auto; }
+}
+@media (max-width: 560px) {
+  .pc-topo { padding-top: 3.9rem; }
+  .pc-toggle { top: .6rem; padding: .6rem .7rem; }
+  .pc-card .n12-valor { font-size: clamp(2.6rem, 2rem + 4vw, 3rem); }
+  .n12-valor-nota { font-size: .84rem; }
+}
+
+/* ---------- 41. Lightbox das folhas no celular ---------- */
+@media (max-width: 560px) {
+  .n12-lb { max-width: 96vw; }
+  .n12-lb-x { top: .4rem; right: .4rem; width: 44px; height: 44px; }
+}
+@media (max-width: 400px) {
+  .site-header .brand-name { font-size: .95rem; }
+  .n12-login-mob { padding-inline: .65rem; font-size: .88rem; }
+}
+/* o <select> mede pela opção mais longa e esticava a coluna 1fr da calculadora
+   para fora da tela (320px e 768px): a coluna aceita encolher */
+@media (max-width: 1024px) {
+  .calc-top { grid-template-columns: minmax(0, 1fr); }
+  .calc select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+}
+/* menu aberto: o botão do WhatsApp não fica por cima dos links */
+body:has(.nav.open) .wa-float { display: none; }

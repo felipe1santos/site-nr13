@@ -27,7 +27,7 @@ Landing do serviço de agente de IA no WhatsApp (pedido do Felipe): banner no to
 clientes chegando no horário; placas e telefone do cliente borrados), fluxo do atendimento desenhado como no CRM (sem dados da loja),
 FAQ e paleta própria (`css/robo-ia.css`). Nenhuma outra página foi alterada (sem links de entrada ainda).
 
-- [ ] https://nr13sistema.com.br/robo-de-atendimento-whatsapp-com-ia.html — criada 27/11/2026; aguardando deploy para pedir indexação
+- [x] https://nr13sistema.com.br/robo-de-atendimento-whatsapp-com-ia.html — criada 27/11/2026; no ar (200) — commits `57b22ef`, `0455ee1`, `fedeb30` + Redeploy — **indexação solicitada em 27/11/2026**; sitemap reenviado ("Sitemap enviado", 142 URLs)
 
 ### 27/11/2026 — auditoria de todas as páginas no Search Console
 

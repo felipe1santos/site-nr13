@@ -32,7 +32,7 @@
 <link rel="preload" as="image" href="img/nr12-sistema/hero-nr12-mobile.webp" media="(max-width: 720px)" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="img/nr12-sistema/hero-nr12-1100.webp 1100w, img/nr12-sistema/hero-nr12-1672.webp 1672w" imagesizes="100vw" media="(min-width: 721px)" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=20261125b">
-<link rel="stylesheet" href="css/nr12.css?v=20261125t">
+<link rel="stylesheet" href="css/nr12.css?v=20261201a">
 <!-- marca que o JS vai animar, antes da primeira pintura: evita piscar o conteúdo -->
 <script>document.documentElement.className += " js-anim";</script>
 
@@ -715,8 +715,16 @@
           </svg>
         </div>
 
+        <!-- celular: o grafo encolhido fica ilegível, então o caminho aparece em quatro etapas -->
+        <ol class="arv-mob">
+          <li><span>Gravidade</span><b id="fmS">S1</b></li>
+          <li><span>Exposição</span><b id="fmF">F1</b></li>
+          <li><span>Evitar</span><b id="fmP">P1</b></li>
+          <li class="arv-mob-cat"><span>Categoria</span><b id="fmC">B</b></li>
+        </ol>
+
         <p class="calc-fluxo-nota">
-          O ramo aceso é o caminho que a sua seleção percorre no grafo de riscos da ABNT NBR 14153.
+          O destaque laranja é o caminho que a sua seleção percorre no grafo de riscos da ABNT NBR 14153.
           A pontuação HRN e a categoria de segurança são independentes: a primeira mede o tamanho do
           risco, a segunda define o que o sistema de comando da máquina precisa ter.
         </p>
@@ -1442,8 +1450,8 @@
 
 <script src="js/meta-pixel.js?v=20260912a" defer></script>
 <script src="js/wa-form.js?v=20261028a" defer></script>
-<script src="js/site.js?v=20260912a" defer></script>
-<script src="js/nr12-risco.js?v=20261125b" defer></script>
+<script src="js/site.js?v=20261201a" defer></script>
+<script src="js/nr12-risco.js?v=20261201a" defer></script>
 <script>
 /* carrosséis (falhas e folhas do laudo) + ampliação das folhas */
 (function () {
