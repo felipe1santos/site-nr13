@@ -6,7 +6,7 @@
 - Telefone/WhatsApp: +55 27 99253-4407
 - E-mail: nr13sistema@gmail.com
 - Área atendida: Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari, Fundão; sob consulta Anchieta, Aracruz e Linhares
-- Escopo em estrutura metálica: montagem (instalação) em campo; projeto estrutural e fornecimento de material quando contratados. A Axial não fabrica as peças — a fabricação fica com o fabricante escolhido pelo cliente.
+- Escopo em estrutura metálica: montagem (instalação) em campo; projeto estrutural quando contratado; venda de aço por barra ou pela lista (metalon, perfil U e Ue, viga W, cantoneira, barra chata, tubo e chapa) com entrega na Grande Vitória. A Axial não fabrica as peças — a fabricação fica com o fabricante escolhido pelo cliente.
 
 ## Estrutura metálica — montagem
 
@@ -114,3 +114,15 @@
 - [Maresia e estrutura metálica: pintura e galvanização](https://nr13sistema.com.br/maresia-pintura-galvanizacao-estrutura-metalica-es.html): Categorias de corrosividade, galvanização a fogo, pintura e sistema duplex.
 - [Calculadora: meu padrão aguenta um wallbox?](https://nr13sistema.com.br/calculadora-wallbox-padrao-de-entrada.html): Ferramenta gratuita de estimativa de carga para wallbox.
 - [Compressor de ar é vaso de pressão? NR-13](https://nr13sistema.com.br/compressor-de-ar-e-vaso-de-pressao-nr13.html): Regra P×V > 8, exemplos de reservatórios e exigências da NR-13.
+
+## Fornecimento de aço por barra
+
+- [Metalon em Vitória ES — Tubo Quadrado e Retangular](https://nr13sistema.com.br/metalon-vitoria-es.html): Metalon 20x20 a 100x100, chapa #20 a #11, barra de 6 m, preto ou galvanizado. Monte a lista, veja o peso e peça cotação no WhatsApp. Entrega na Grande Vitória.
+- [Perfil U Enrijecido (Ue) em Vitória ES — Venda por Barra](https://nr13sistema.com.br/perfil-u-enrijecido-vitoria-es.html): Perfil Ue 75x40x15 a 250x85x25, chapa #14 a 3/16", barra de 6 ou 12 m, preto ou galvanizado. Monte a lista, veja o peso e receba a cotação no WhatsApp.
+- [Terça Metálica para Telhado em Vitória ES — Perfil Ue](https://nr13sistema.com.br/terca-metalica-para-telhado-vitoria-es.html): Terça de perfil Ue ou metalon para telhado, galpão e cobertura em Vitória ES. Monte a lista de material, veja o peso e receba cotação com entrega na obra.
+- [Viga W e Perfil I em Vitória ES — Venda por Barra](https://nr13sistema.com.br/viga-w-vitoria-es.html): Viga W de 150 a 460 mm em barras de 6 ou 12 m para mezanino, laje e galpão. Monte a lista, veja o peso de cada barra e receba a cotação no WhatsApp.
+- [Cantoneira e Barra Chata em Vitória ES — Venda por Barra](https://nr13sistema.com.br/cantoneira-e-barra-chata-vitoria-es.html): Cantoneira de 3/4" a 4" e barra chata de 1/2" a 4", espessura 1/8" a 1/2", barra de 6 m. Monte a lista, veja o peso e receba a cotação no WhatsApp.
+- [Chapa de Aço em Vitória ES — Fina, Grossa e Xadrez](https://nr13sistema.com.br/chapa-de-aco-vitoria-es.html): Chapa de aço fina e grossa, de #20 a 1/2", em 1000x2000, 1200x3000 e 1500x3000. Monte a lista, veja o peso de cada chapa e receba a cotação no WhatsApp.
+- [Aço para Serralheria em Vitória ES — Lista Cotada](https://nr13sistema.com.br/aco-para-serralheria-vitoria-es.html): Metalon, perfil U e Ue, cantoneira, barra chata, tubo e chapa para serralheria na Grande Vitória. Mande a lista da obra e receba preço, peso e frete.
+- [Tabela de Peso do Metalon e Perfil U por Barra (kg/m)](https://nr13sistema.com.br/tabela-de-peso-metalon-e-perfil-u.html): Peso por metro e por barra de 6 m do metalon, perfil U, perfil Ue, cantoneira, barra chata, tubo e viga W, com calculadora. Monte a lista e peça cotação.
+- [Venda de Aço em Vila Velha, Serra e Cariacica — ES](https://nr13sistema.com.br/venda-de-aco-vila-velha-serra-cariacica-es.html): Metalon, perfil Ue, viga W, cantoneira e chapa com entrega em Vila Velha, Vitória, Serra, Cariacica, Viana e Guarapari. Mande a lista e peça cotação com frete.

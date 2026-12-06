@@ -19,7 +19,29 @@ Legenda: `[ ]` pendente · `[x]` indexação solicitada
   voltarem "O URL não está no Google"**. As que já estão no Google recebem apenas a anotação "já indexada (data)".
 - A fila `[ ]` deste arquivo não é fonte de verdade: muitas URLs marcadas como pendentes já estão indexadas.
 
+## 06/12/2026 — lote fornecimento de aço por barra (sitemap 142 → 151)
 
+Chegou pedido real de material pelo site (metalon 30x20 e 30x30 #16, perfil Ue 100x50 e 100x40x17 #13, barras de 6 m). Felipe pediu páginas de conversão de material;
+Axial fornece aço "de todas as formas" (revenda/parceiro). Cada página tem o montador de lista (`js/lista-aco.js` + `css/lista-aco.css`): produto, medida, chapa,
+quantidade → peso teórico → botão que abre o wa-form já com a lista escrita (atributo `data-wa-msg`, novo no `wa-form.js`, v=20261206a), então a lista chega ao CRM.
+Hub `fornecimento-de-aco-estrutural` deixou de dizer "não vendemos barra no balcão" e linka as 9. Gerador no scratchpad (aco/gen.js + pages.js), não versionado.
+Criado: 06/12/2026. Subido: (pendente). Indexado: (pendente).
+
+- [ ] https://nr13sistema.com.br/metalon-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/perfil-u-enrijecido-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/terca-metalica-para-telhado-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/viga-w-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/cantoneira-e-barra-chata-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/chapa-de-aco-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/aco-para-serralheria-vitoria-es.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/tabela-de-peso-metalon-e-perfil-u.html — criada 06/12/2026
+- [ ] https://nr13sistema.com.br/venda-de-aco-vila-velha-serra-cariacica-es.html — criada 06/12/2026
+
+## 06/12/2026 — conferência da fila
+
+- Fila `[ ]` vazia; `node docs/auditar-indexacao.js` OK (143 páginas, 142 no sitemap, todas registradas).
+- Inspecionadas no GSC as 5 últimas solicitadas (robô IA, 2 posts "rastreada mas não indexada", como-usar NR13/NR12):
+  **todas "O URL está no Google"**. Nenhum pedido gasto.
 
 ## 27/11/2026 — robô de atendimento no WhatsApp com IA (sitemap 141 → 142)
 

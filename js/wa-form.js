@@ -76,6 +76,7 @@
   var modal = null;      /* o overlay, montado na primeira abertura */
   var destino = '';      /* href do link que o visitante clicou */
   var origem = '';       /* texto do botão clicado, pra saber qual CTA converteu */
+  var preMsg = '';       /* data-wa-msg do link: texto já montado pela página (ex.: lista de aço) */
   var contato = null;    /* {nome, whatsapp} depois da etapa 1 */
   var focoAnterior = null;
   var falhas = 0;
@@ -174,7 +175,7 @@
         'imediatamente.</p>' +
       '<form class="wa-form" data-etapa="duvida" novalidate>' +
         '<label for="waMsg">Sua mensagem</label>' +
-        '<textarea id="waMsg" name="duvida" rows="4" required placeholder="' + exemploDuvida() + '"></textarea>' +
+        '<textarea id="waMsg" name="duvida" rows="4" required placeholder="' + exemploDuvida() + '">' + escapar(preMsg) + '</textarea>' +
         '<p class="wa-erro" role="alert" hidden></p>' +
         '<button type="submit" class="btn btn-primary btn-lg wa-enviar">Enviar</button>' +
         '<p class="wa-passos"><span>1. Contato</span> · <span class="wa-passo-on">2. Sua dúvida</span></p>' +
@@ -432,6 +433,7 @@
     e.preventDefault();
     destino = link.href;
     origem = (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 80);
+    preMsg = link.getAttribute('data-wa-msg') || '';
     falhas = 0;
     abrir();
   });
