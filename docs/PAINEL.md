@@ -30,6 +30,14 @@ _Atualizado em 27/11/2026._
 
 ## Estado atual
 
+- **06/12/2026 (lote fornecimento de aço por barra):** 9 landings **NO AR** (commit `eba62a2` + Redeploy; **9/9 indexações aceitas**; sitemap 151 reenviado):
+  `metalon-vitoria-es`, `perfil-u-enrijecido-vitoria-es`, `terca-metalica-para-telhado-vitoria-es`, `viga-w-vitoria-es`,
+  `cantoneira-e-barra-chata-vitoria-es`, `chapa-de-aco-vitoria-es`, `aco-para-serralheria-vitoria-es`, `tabela-de-peso-metalon-e-perfil-u`,
+  `venda-de-aco-vila-velha-serra-cariacica-es`. Motivo: chegou pedido real de metalon e perfil Ue pelo site; Felipe confirmou que a Axial
+  fornece aço "de todas as formas". Cada página tem o **montador de lista** (`js/lista-aco.js` + `css/lista-aco.css`): produto, medida, chapa,
+  quantidade → peso teórico → botão abre o wa-form com a lista já escrita (`data-wa-msg`, novo no `wa-form.js`) → chega ao WhatsApp e ao CRM.
+  Hub `fornecimento-de-aco-estrutural` agora diz que vende por barra e linka as 9. Sem promessa de estoque, preço ou prazo; corte "sob consulta".
+
 - **27/11/2026 (robô de atendimento com IA):** landing `robo-de-atendimento-whatsapp-com-ia.html` **NO AR** (commits `57b22ef`, `0455ee1`, `fedeb30` + Redeploy; indexação solicitada e sitemap 142 reenviado em 27/11):
   banner no topo, 3 vídeos reais (placas e telefone do cliente borrados), fluxo do atendimento desenhado como no CRM sem dados da loja,
   FAQ, visual igual ao Sistema NR12 (navy + laranja, `css/robo-ia.css`). Nenhuma outra página alterada. Sitemap 142.
@@ -119,6 +127,8 @@ _Atualizado em 27/11/2026._
 
 ## Linha do tempo
 
+- **06/12/2026** — lote de 9 landings de aço por barra com montador de lista (`eba62a2`), 9/9 indexações aceitas, sitemap 151.
+  Conferência da fila: 5 últimos pedidos (26–27/11) já estão no Google.
 - **01/12/2026** — `sistema-nr12.html` revisada para celular (bloco "Revisão 01/12" no fim de `css/nr12.css`):
   cabeçalho cabe em 320px (Entrar vai pro menu abaixo de 360px), botão de menu e alvos de toque com 44px, select da
   calculadora em 16px (sem zoom no iPhone), grafo de riscos trocado no celular por 4 etapas S → F → P → Categoria

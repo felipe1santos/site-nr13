@@ -25,17 +25,17 @@ Chegou pedido real de material pelo site (metalon 30x20 e 30x30 #16, perfil Ue 1
 Axial fornece aço "de todas as formas" (revenda/parceiro). Cada página tem o montador de lista (`js/lista-aco.js` + `css/lista-aco.css`): produto, medida, chapa,
 quantidade → peso teórico → botão que abre o wa-form já com a lista escrita (atributo `data-wa-msg`, novo no `wa-form.js`, v=20261206a), então a lista chega ao CRM.
 Hub `fornecimento-de-aco-estrutural` deixou de dizer "não vendemos barra no balcão" e linka as 9. Gerador no scratchpad (aco/gen.js + pages.js), não versionado.
-Criado: 06/12/2026. Subido: (pendente). Indexado: (pendente).
+Criado: 06/12/2026. Subido: `eba62a2` + Redeploy 06/12, 9/9 com 200. Indexado: 9/9 inspecionadas ("O URL não está no Google") e **9/9 pedidos aceitos em 06/12/2026**; sitemap reenviado ("Sitemap enviado", 151 URLs).
 
-- [ ] https://nr13sistema.com.br/metalon-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/perfil-u-enrijecido-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/terca-metalica-para-telhado-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/viga-w-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/cantoneira-e-barra-chata-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/chapa-de-aco-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/aco-para-serralheria-vitoria-es.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/tabela-de-peso-metalon-e-perfil-u.html — criada 06/12/2026
-- [ ] https://nr13sistema.com.br/venda-de-aco-vila-velha-serra-cariacica-es.html — criada 06/12/2026
+- [x] https://nr13sistema.com.br/metalon-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/perfil-u-enrijecido-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/terca-metalica-para-telhado-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/viga-w-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/cantoneira-e-barra-chata-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/chapa-de-aco-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/aco-para-serralheria-vitoria-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/tabela-de-peso-metalon-e-perfil-u.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
+- [x] https://nr13sistema.com.br/venda-de-aco-vila-velha-serra-cariacica-es.html — criada 06/12/2026; no ar (200) `eba62a2` + Redeploy — **indexação solicitada em 06/12/2026**
 
 ## 06/12/2026 — conferência da fila
 
