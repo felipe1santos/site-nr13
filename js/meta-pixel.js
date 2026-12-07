@@ -75,7 +75,7 @@
 
     var href = link.getAttribute('href') || '';
 
-    if (href.indexOf('pay.kiwify.com.br') !== -1) {
+    if (href.indexOf('app.nr13sistema.com.br/login') !== -1) {
       /* página com o formulário do CRM (js/crm-form.js): o evento sai depois do formulário */
       if (window.crmFormAtivo) return;
       track('InitiateCheckout', {

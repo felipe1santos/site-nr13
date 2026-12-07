@@ -3,7 +3,7 @@
  * grava o lead (com as respostas e a origem) no funil da oferta e abre o WhatsApp.
  * Uso: <script src=".../crm-form.js" data-offer="ID-DA-OFERTA" data-phone="5527999999999" defer></script>
  * data-phone: links wa.me desse número abrem o formulário. Qualquer elemento com data-crm-form também abre.
- * data-checkout (opcional): trecho da URL de pagamento (ex.: "pay.kiwify.com.br"). Esses links também abrem o
+ * data-checkout (opcional): trecho da URL de pagamento (ex.: "app.nr13sistema.com.br/login"). Esses links também abrem o
  *   formulário e, no fim, levam ao pagamento em vez do WhatsApp.
  * As perguntas vêm do CRM (Configurações › Formulário e rastreio).
  */
