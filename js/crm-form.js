@@ -134,6 +134,7 @@
     var vals = {};
     var step = 0;
     var sending = false;
+    var captured = false; // lead já salvo no CRM (nome + WhatsApp), mesmo que a pessoa desista depois
 
     var bg = document.createElement('div');
     bg.className = 'crmf-bg';
@@ -228,8 +229,35 @@
       var msg = error(f, vals[f.key] || '');
       if (msg) return showErr(msg);
       showErr('');
-      if (step < fields.length - 1) { step++; return render(); }
+      if (step < fields.length - 1) {
+        capture();
+        step++;
+        return render();
+      }
       submit();
+    }
+
+    function buildData(etapa) {
+      var data = { answers: [], etapa: etapa };
+      fields.forEach(function (f) {
+        var v = (vals[f.key] || '').trim();
+        if (CORE.indexOf(f.key) >= 0) data[f.key] = v;
+        if (v) data.answers.push({ key: f.key, label: f.label, value: v }); // todas as respostas, na ordem
+      });
+      return data;
+    }
+
+    // Assim que tem nome e WhatsApp, o lead já entra no CRM (card + Lead na Meta). As próximas
+    // respostas só completam o mesmo card no final. Uma vez por formulário aberto.
+    function capture() {
+      if (captured || !(vals.name || '').trim() || (vals.phone || '').replace(/\D/g, '').length < 10) return;
+      captured = true;
+      var data = buildData('parcial');
+      var meta = window.axialMeta;
+      try { if (meta) meta.identify({ nome: data.name, whatsapp: data.phone, email: data.email }); } catch (x) { /* sem pixel */ }
+      try { if (meta) meta.track('Lead'); else if (window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
+      if (window.gtag) try { window.gtag('event', 'generate_lead', { method: 'crm_form' }); } catch (x) { /* sem gtag */ }
+      rpc('submit_lead_form', { p_offer: OFFER, p_data: data, p_source: source() }).catch(function () { /* o envio final tenta de novo */ });
     }
 
     function submit() {
@@ -238,17 +266,16 @@
       bar.style.width = '100%';
       var btn = body.querySelector('.crmf-next');
       if (btn) { btn.disabled = true; btn.textContent = checkoutHref ? 'Abrindo o pagamento…' : 'Abrindo o WhatsApp…'; }
-      var data = { answers: [] };
-      fields.forEach(function (f) {
-        var v = (vals[f.key] || '').trim();
-        if (CORE.indexOf(f.key) >= 0) data[f.key] = v;
-        if (v) data.answers.push({ key: f.key, label: f.label, value: v }); // todas as respostas, na ordem
-      });
-      if (window.gtag) try { window.gtag('event', 'generate_lead', { method: 'crm_form' }); } catch (x) { /* sem gtag */ }
-      // Pixel: identifica quem preencheu (correspondência avançada) e marca o Lead com eventID
+      var jaContou = captured;
+      var data = buildData('completo');
+      captured = true;
+      // Pixel: identifica quem preencheu (correspondência avançada) e marca o Lead com eventID (uma vez só)
       var meta = window.axialMeta;
       try { if (meta) meta.identify({ nome: data.name, whatsapp: data.phone, email: data.email }); } catch (x) { /* sem pixel */ }
-      try { if (meta) meta.track('Lead'); else if (window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
+      if (!jaContou) {
+        if (window.gtag) try { window.gtag('event', 'generate_lead', { method: 'crm_form' }); } catch (x) { /* sem gtag */ }
+        try { if (meta) meta.track('Lead'); else if (window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
+      }
       if (checkoutHref) {
         try { if (meta) meta.track('InitiateCheckout'); else if (window.fbq) window.fbq('track', 'InitiateCheckout'); } catch (x) { /* sem pixel */ }
         var go = function () { window.location.href = checkoutHref; };
