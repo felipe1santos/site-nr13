@@ -340,7 +340,7 @@
         gravarContato(contato);
         enviarAoCrm(contato, [{ key: 'origem', label: 'Botão clicado', value: origem || '(link sem rótulo)' }]);
         /* o pixel escuta este evento e registra o Lead */
-        document.dispatchEvent(new CustomEvent('axial:lead', { detail: { origem: origem } }));
+        document.dispatchEvent(new CustomEvent('axial:lead', { detail: { origem: origem, user: contato } }));
         pintar(segundaEtapa());
       }).catch(function () {
         recuperarDeFalha(botao, rotulo);
@@ -361,7 +361,7 @@
       var texto = (BRIEFING.abertura || 'Olá! Quero um orçamento.') + '\n\n' +
         lido.respostas.filter(function (r) { return r.value; })
           .map(function (r) { return '*' + r.label + ':* ' + r.value; }).join('\n');
-      document.dispatchEvent(new CustomEvent('axial:contato', { detail: { origem: origem } }));
+      document.dispatchEvent(new CustomEvent('axial:contato', { detail: { origem: origem, user: contato } }));
       irParaWhatsApp(texto);
       return;
     }
@@ -379,7 +379,7 @@
         { key: 'duvida', label: 'Dúvida', value: duvida }
       ]);
     }
-    document.dispatchEvent(new CustomEvent('axial:contato', { detail: { origem: origem } }));
+    document.dispatchEvent(new CustomEvent('axial:contato', { detail: { origem: origem, user: contato } }));
     irParaWhatsApp(duvida);
   }
 

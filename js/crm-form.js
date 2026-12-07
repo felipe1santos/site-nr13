@@ -23,9 +23,10 @@
   try {
     var q = new URLSearchParams(location.search);
     var cur = {};
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ad_id', 'adset_id', 'campaign_id'].forEach(function (k) {
       if (q.get(k)) cur[k] = q.get(k);
     });
+    if (cur.fbclid) cur.fbclid_at = Date.now(); // hora do clique no anúncio (formato fbc da Meta)
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!saved || Object.keys(cur).length) {
       cur.landing = location.href.split('#')[0];
@@ -43,8 +44,16 @@
       utmSource: s.utm_source || (s.gclid ? 'google' : s.fbclid ? 'facebook' : undefined),
       utmMedium: s.utm_medium || (s.gclid || s.fbclid ? 'cpc' : undefined),
       utmCampaign: s.utm_campaign, utmContent: s.utm_content, utmTerm: s.utm_term,
-      gclid: s.gclid, fbclid: s.fbclid,
+      gclid: s.gclid, fbclid: s.fbclid, fbclidAt: s.fbclid_at,
+      adId: s.ad_id, adsetId: s.adset_id, campaignId: s.campaign_id,
+      // cookies do Pixel da Meta e navegador: o CRM manda junto quando o lead avança no funil
+      fbp: cookie('_fbp'), fbc: cookie('_fbc'), ua: navigator.userAgent,
     };
+  }
+
+  function cookie(nome) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : undefined;
   }
 
   function rpc(fn, body) {
@@ -236,9 +245,12 @@
         if (v) data.answers.push({ key: f.key, label: f.label, value: v }); // todas as respostas, na ordem
       });
       if (window.gtag) try { window.gtag('event', 'generate_lead', { method: 'crm_form' }); } catch (x) { /* sem gtag */ }
-      if (window.fbq) try { window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
+      // Pixel: identifica quem preencheu (correspondência avançada) e marca o Lead com eventID
+      var meta = window.axialMeta;
+      try { if (meta) meta.identify({ nome: data.name, whatsapp: data.phone, email: data.email }); } catch (x) { /* sem pixel */ }
+      try { if (meta) meta.track('Lead'); else if (window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
       if (checkoutHref) {
-        if (window.fbq) try { window.fbq('track', 'InitiateCheckout'); } catch (x) { /* sem pixel */ }
+        try { if (meta) meta.track('InitiateCheckout'); else if (window.fbq) window.fbq('track', 'InitiateCheckout'); } catch (x) { /* sem pixel */ }
         var go = function () { window.location.href = checkoutHref; };
         var t = setTimeout(go, 2500); // CRM lento: não segura a venda
         return rpc('submit_lead_form', { p_offer: OFFER, p_data: data, p_source: source() })

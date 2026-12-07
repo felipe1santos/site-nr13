@@ -19,12 +19,47 @@
     s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
   }(window, document, 'script', 'https://connect.facebook.net/pt_BR/fbevents.js');
 
-  fbq('init', PIXEL_ID);
-  fbq('track', 'PageView');
+  /* ---- identidade (correspondência avançada) ----
+     Quem já preencheu o formulário neste navegador: telefone, e-mail e nome vão junto com os eventos
+     (o próprio Pixel criptografa antes de enviar). Melhora a "qualidade da correspondência" na Meta. */
+  var ID_KEY = 'axial_meta_user';
+  function limpa(s) { return String(s || '').trim().toLowerCase(); }
+  function userData(u) {
+    if (!u) return {};
+    var d = {};
+    var fone = String(u.whatsapp || u.phone || '').replace(/\D/g, '');
+    if (fone) d.ph = fone.length === 10 || fone.length === 11 ? '55' + fone : fone;
+    if (u.email && String(u.email).indexOf('@') > 0) d.em = limpa(u.email);
+    var partes = limpa(u.nome || u.name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, '').split(/\s+/).filter(Boolean);
+    if (partes[0]) d.fn = partes[0];
+    if (partes.length > 1) d.ln = partes[partes.length - 1];
+    d.country = 'br';
+    return d;
+  }
+  var salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem(ID_KEY) || 'null'); } catch (e) { /* sem storage */ }
+
+  /* eventID único por evento: se a mesma conversão também chegar pelo servidor, a Meta descarta a cópia */
+  function eid(nome) { return nome + '.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10); }
+  function track(nome, params) { fbq('track', nome, params || {}, { eventID: eid(nome) }); }
+
+  window.axialMeta = {
+    /* chamado pelos formulários assim que a pessoa informa os dados */
+    identify: function (u) {
+      var d = userData(u);
+      if (!d.ph && !d.em) return;
+      try { localStorage.setItem(ID_KEY, JSON.stringify(u)); } catch (e) { /* sem storage */ }
+      fbq('init', PIXEL_ID, d);
+    },
+    track: track
+  };
+
+  fbq('init', PIXEL_ID, salvo ? userData(salvo) : undefined);
+  track('PageView');
 
   /* ---- ViewContent na página do sistema ---- */
   if (/sistema-nr13\.html$/.test(location.pathname)) {
-    fbq('track', 'ViewContent', {
+    track('ViewContent', {
       content_name: 'Sistema NR13',
       content_category: 'Software NR-13',
       content_type: 'product'
@@ -43,7 +78,7 @@
     if (href.indexOf('pay.kiwify.com.br') !== -1) {
       /* página com o formulário do CRM (js/crm-form.js): o evento sai depois do formulário */
       if (window.crmFormAtivo) return;
-      fbq('track', 'InitiateCheckout', {
+      track('InitiateCheckout', {
         content_name: 'Assinatura Sistema NR13',
         content_type: 'product',
         currency: 'BRL'
@@ -57,7 +92,8 @@
      O clique no WhatsApp não é mais a conversão: quem clica cai no formulário de qualificação
      (js/wa-form.js). O Lead só conta quando o formulário é enviado de verdade. */
   document.addEventListener('axial:lead', function (e) {
-    fbq('track', 'Lead', {
+    if (e.detail && e.detail.user) window.axialMeta.identify(e.detail.user);
+    track('Lead', {
       content_name: 'Formulário WhatsApp — contato',
       content_category: document.title,
       origem: (e.detail && e.detail.origem) || ''
@@ -67,7 +103,8 @@
   /* ---- Contact ----
      Etapa 2 concluída: o visitante escreveu a dúvida e seguiu para a conversa. */
   document.addEventListener('axial:contato', function (e) {
-    fbq('track', 'Contact', {
+    if (e.detail && e.detail.user) window.axialMeta.identify(e.detail.user);
+    track('Contact', {
       content_name: 'Formulário WhatsApp — dúvida enviada',
       content_category: document.title,
       origem: (e.detail && e.detail.origem) || ''
