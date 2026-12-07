@@ -22,7 +22,12 @@
 
   var CRM_URL = 'https://hjjfhgwbnhxvjnysdgbb.supabase.co/rest/v1/rpc/submit_lead_form';
   var CRM_KEY = 'sb_publishable_TkAdBwmO3UrKh2QP08w-rQ_wPudPTsP'; /* chave pública: o banco só aceita a função do formulário */
-  var CRM_OFERTA = '0d7c4e2a-5b1f-4a8e-b3c6-9f2a71e4c805';           /* Orçamentos */
+  /* Páginas do software vão para a oferta do sistema; o resto do site (serviços) vai para Orçamentos. */
+  var CRM_OFERTA = /(^|\/)(como-usar-o-)?sistema-nr12\.html$/.test(location.pathname)
+    ? '296ebafc-cc84-4a3e-afba-15c41f0cb32e'                          /* NR12 (sistema) */
+    : /(^|\/)(como-usar-o-)?sistema-nr13\.html$/.test(location.pathname)
+      ? '6e3a1d52-8c4b-4f1e-9a37-13a0b5c2d913'                        /* NR13 (sistema) */
+      : '0d7c4e2a-5b1f-4a8e-b3c6-9f2a71e4c805';                       /* Orçamentos */
   var CHAVE_ORIGEM = 'crm_src';                                       /* mesma chave do crm-form.js */
 
   /* Primeiro toque: UTM, clique de anúncio e página de entrada ficam guardados até o lead se identificar. */
