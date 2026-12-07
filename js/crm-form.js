@@ -5,6 +5,7 @@
  * data-phone: links wa.me desse número abrem o formulário. Qualquer elemento com data-crm-form também abre.
  * data-checkout (opcional): trecho da URL de pagamento (ex.: "app.nr13sistema.com.br/login"). Esses links também abrem o
  *   formulário e, no fim, levam ao pagamento em vez do WhatsApp.
+ * data-meta="off" (opcional): não manda eventos ao Pixel da Meta (oferta ainda sem pixel próprio; o pixel do site é do NR13).
  * As perguntas vêm do CRM (Configurações › Formulário e rastreio).
  */
 (function () {
@@ -15,6 +16,7 @@
   var OFFER = script && script.getAttribute('data-offer');
   var PHONE = (script && script.getAttribute('data-phone')) || '';
   var CHECKOUT = (script && script.getAttribute('data-checkout')) || '';
+  var META_OFF = !!script && script.getAttribute('data-meta') === 'off';
   if (!OFFER) return;
   window.crmFormAtivo = true; // outros scripts do site sabem que o clique passa pelo formulário
 
@@ -253,9 +255,9 @@
       if (captured || !(vals.name || '').trim() || (vals.phone || '').replace(/\D/g, '').length < 10) return;
       captured = true;
       var data = buildData('parcial');
-      var meta = window.axialMeta;
+      var meta = META_OFF ? null : window.axialMeta;
       try { if (meta) meta.identify({ nome: data.name, whatsapp: data.phone, email: data.email }); } catch (x) { /* sem pixel */ }
-      try { if (meta) meta.track('Lead'); else if (window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
+      try { if (meta) meta.track('Lead'); else if (!META_OFF && window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
       if (window.gtag) try { window.gtag('event', 'generate_lead', { method: 'crm_form' }); } catch (x) { /* sem gtag */ }
       rpc('submit_lead_form', { p_offer: OFFER, p_data: data, p_source: source() }).catch(function () { /* o envio final tenta de novo */ });
     }
@@ -270,14 +272,14 @@
       var data = buildData('completo');
       captured = true;
       // Pixel: identifica quem preencheu (correspondência avançada) e marca o Lead com eventID (uma vez só)
-      var meta = window.axialMeta;
+      var meta = META_OFF ? null : window.axialMeta;
       try { if (meta) meta.identify({ nome: data.name, whatsapp: data.phone, email: data.email }); } catch (x) { /* sem pixel */ }
       if (!jaContou) {
         if (window.gtag) try { window.gtag('event', 'generate_lead', { method: 'crm_form' }); } catch (x) { /* sem gtag */ }
-        try { if (meta) meta.track('Lead'); else if (window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
+        try { if (meta) meta.track('Lead'); else if (!META_OFF && window.fbq) window.fbq('track', 'Lead'); } catch (x) { /* sem pixel */ }
       }
       if (checkoutHref) {
-        try { if (meta) meta.track('InitiateCheckout'); else if (window.fbq) window.fbq('track', 'InitiateCheckout'); } catch (x) { /* sem pixel */ }
+        try { if (meta) meta.track('InitiateCheckout'); else if (!META_OFF && window.fbq) window.fbq('track', 'InitiateCheckout'); } catch (x) { /* sem pixel */ }
         var go = function () { window.location.href = checkoutHref; };
         var t = setTimeout(go, 2500); // CRM lento: não segura a venda
         return rpc('submit_lead_form', { p_offer: OFFER, p_data: data, p_source: source() })
