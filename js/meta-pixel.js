@@ -6,7 +6,10 @@
 (function () {
   'use strict';
 
-  var PIXEL_ID = '1624371105202459';
+  /* Um pixel por oferta: páginas do Sistema NR12 usam o pixel [ NR12 ]; o resto do site, o [ NR13 ].
+     Só um pixel por página, para os eventos de uma oferta não treinarem a campanha da outra. */
+  var NR12 = /nr12/i.test(location.pathname);
+  var PIXEL_ID = NR12 ? '40512851294996881' : '1624371105202459';
 
   /* ---- snippet base da Meta (não alterar: é o loader oficial) ---- */
   !function (f, b, e, v, n, t, s) {
@@ -58,10 +61,10 @@
   track('PageView');
 
   /* ---- ViewContent na página do sistema ---- */
-  if (/sistema-nr13\.html$/.test(location.pathname)) {
+  if (/sistema-nr1[23]\.html$/.test(location.pathname)) {
     track('ViewContent', {
-      content_name: 'Sistema NR13',
-      content_category: 'Software NR-13',
+      content_name: NR12 ? 'Sistema NR12' : 'Sistema NR13',
+      content_category: NR12 ? 'Software NR-12' : 'Software NR-13',
       content_type: 'product'
     });
   }
