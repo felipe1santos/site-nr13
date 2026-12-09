@@ -34,9 +34,10 @@
   try {
     var q = new URLSearchParams(location.search);
     var toque = {};
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ad_id', 'adset_id', 'campaign_id'].forEach(function (k) {
       if (q.get(k)) toque[k] = q.get(k);
     });
+    if (toque.fbclid) toque.fbclid_at = Date.now();                   /* hora do clique no anúncio (formato fbc da Meta) */
     if (!localStorage.getItem(CHAVE_ORIGEM) || Object.keys(toque).length) {
       toque.landing = location.href.split('#')[0];
       toque.referrer = document.referrer || '';
@@ -53,8 +54,16 @@
       utmSource: s.utm_source || (s.gclid ? 'google' : s.fbclid ? 'facebook' : undefined),
       utmMedium: s.utm_medium || (s.gclid || s.fbclid ? 'cpc' : undefined),
       utmCampaign: s.utm_campaign, utmContent: s.utm_content, utmTerm: s.utm_term,
-      gclid: s.gclid, fbclid: s.fbclid
+      gclid: s.gclid, fbclid: s.fbclid, fbclidAt: s.fbclid_at,
+      adId: s.ad_id, adsetId: s.adset_id, campaignId: s.campaign_id,
+      /* cookies do Pixel e navegador: o CRM manda junto à Meta quando o lead compra (liga a venda ao anúncio) */
+      fbp: cookie('_fbp'), fbc: cookie('_fbc'), ua: navigator.userAgent
     };
+  }
+
+  function cookie(nome) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : undefined;
   }
 
   /* Falha do CRM nunca segura o visitante: o Formspree continua sendo o registro garantido.
