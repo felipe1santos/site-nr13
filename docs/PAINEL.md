@@ -127,6 +127,10 @@ _Atualizado em 27/11/2026._
 
 ## Linha do tempo
 
+- **16/12/2026** — `sistema-nr12.html`: botões "Adquirir" agora abrem formulário curto (nome + WhatsApp, `js/nr12-checkout.js`)
+  → lead no CRM (oferta NR12) → checkout Kiwify (anual `pay.kiwify.com.br/pxXesmt`, mensal `pay.kiwify.com.br/XCH1nzZ`).
+  Webhook Kiwify libera o acesso no sistema e o CRM manda o login no WhatsApp (ver `C:\projetos\nr12\docs\KIWIFY.md`).
+  Commit site `0c421e5`, deploy Coolify ok. Nenhuma outra página alterada.
 - **06/12/2026** — lote de 9 landings de aço por barra com montador de lista (`eba62a2`), 9/9 indexações aceitas, sitemap 151.
   Conferência da fila: 5 últimos pedidos (26–27/11) já estão no Google.
 - **01/12/2026** — `sistema-nr12.html` revisada para celular (bloco "Revisão 01/12" no fim de `css/nr12.css`):
